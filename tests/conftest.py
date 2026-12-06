@@ -38,6 +38,26 @@ class FakeFetcher:
         return res
 
 
+IMG_0602 = '<img src="http://www.shopmaker.jp/zaiko_img/jb035235/062-0602-1.gif" width="78" height="15" alt="" />'
+
+
+def replace_in_page(page: bytes, old: str, new: str) -> bytes:
+    """実ページ(cp932)の一部を書き換えて、在庫ありの表示を模したページを作る。"""
+    html = page.decode("cp932")
+    assert html.count(old) == 1, old
+    return html.replace(old, new).encode("cp932")
+
+
+def order_cell(page: bytes, key: str) -> str:
+    """指定した色番号の td.ilorder2 セル全体の文字列を返す。"""
+    import re
+
+    html = page.decode("cp932")
+    m = re.search(r'<td class="ilorder2">(?:(?!</td>).)*?number=' + re.escape(key) + r".*?</td>", html, re.S)
+    assert m, key
+    return m.group(0)
+
+
 @pytest.fixture
 def page() -> bytes:
     return (FIXTURES / "marymagdalene_accessary.html").read_bytes()

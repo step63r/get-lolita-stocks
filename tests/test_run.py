@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import pytest
-from conftest import OTHER_GIF, make_config
+from conftest import IMG_0602, OTHER_GIF, FakeFetcher, make_config, replace_in_page
 
 from stock_watcher.config import ConfigError, parse_config
 from stock_watcher.handler import run
@@ -54,6 +54,20 @@ def test_requires_consecutive_confirmation_then_notifies_once(fetcher):
     for _ in range(10):
         h.tick()
     assert len(h.pushed) == 1  # 在庫ありが続いても再通知しない
+
+
+def test_image_replaced_by_other_element_notifies_once(page):
+    fetcher = FakeFetcher(page)
+    h = Harness(fetcher)
+    h.tick()
+    fetcher.page = replace_in_page(page, IMG_0602, '<a href="../accessary/062/0602/">詳細</a>')
+    h.tick()
+    assert h.pushed == []
+    h.tick()
+    assert len(h.pushed) == 1 and "レースカフス・ミディ" in h.pushed[0] and "表示が変化" in h.pushed[0]
+    for _ in range(5):
+        h.tick()
+    assert len(h.pushed) == 1
 
 
 def test_single_flap_is_ignored(fetcher):
