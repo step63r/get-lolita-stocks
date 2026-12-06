@@ -1,0 +1,3 @@
+-r src/stock_watcher/requirements.txt
+pytest>=8
+boto3

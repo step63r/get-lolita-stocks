@@ -1,0 +1,28 @@
+# ポーリング対象と判定条件。変更後は `cdk deploy` で Lambda に反映される。
+# ローカル確認: python -m stock_watcher.local_run --dry-run
+
+[defaults]
+# 同じ「在庫切れ以外」の状態をこの回数だけ連続で観測して初めて確定する（誤報抑止）
+confirm_count = 2
+# 同一品目への再通知を抑止する時間
+cooldown_hours = 6
+# LINE 無料枠（月200通）に対して余裕を残した自主上限（全ターゲット合算、JSTの暦月）
+monthly_cap = 150
+# bot の友だち人数。broadcast は人数分の通数を消費するため、送信回数の上限は monthly_cap / subscribers になる
+subscribers = 1
+# 1ターゲット内で連続してリクエストする際の間隔（相手サーバへの負荷配慮）
+request_interval_seconds = 0.5
+
+[[targets]]
+id = "marymagdalene-accessary"
+url = "https://www.marymagdalene.jp/contents/accessary/"
+extractor = "shopmaker_zaiko_image"
+# meta は shift_jis だが、機種依存文字を落とさないよう上位互換の cp932 で読む
+encoding = "cp932"
+# 在庫状況は shopmaker.jp の固定URL画像の中身が差し替わる方式なので、画像の SHA-256 で判定する
+[targets.options]
+soldout_hashes = [
+  "520e276f3a7f07e2537556c7cafd2d490c28de8d505e29d8ec0e096e913e41e5", # SOLD OUT (78x15 gif, 149 bytes)
+]
+# 在庫あり等の画像を確認できたらハッシュを追加する（未登録の画像は UNKNOWN として通知される）
+available_hashes = []

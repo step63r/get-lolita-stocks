@@ -1,0 +1,8 @@
+{
+  "app": "python infra/app.py",
+  "watch": {
+    "include": ["infra/**", "src/**", "config/**"],
+    "exclude": ["**/__pycache__", "tests/**"]
+  },
+  "context": {}
+}
