@@ -9,7 +9,7 @@ cooldown_hours = 6
 # LINE 無料枠（月200通）に対して余裕を残した自主上限（全ターゲット合算、JSTの暦月）
 monthly_cap = 150
 # bot の友だち人数。broadcast は人数分の通数を消費するため、送信回数の上限は monthly_cap / subscribers になる
-subscribers = 1
+subscribers = 2
 # 1ターゲット内で連続してリクエストする際の間隔（相手サーバへの負荷配慮）
 request_interval_seconds = 0.5
 

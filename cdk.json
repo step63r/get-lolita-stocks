@@ -1,5 +1,6 @@
 {
   "app": "python infra/app.py",
+  "output": "build/cdk.out",
   "watch": {
     "include": ["infra/**", "src/**", "config/**"],
     "exclude": ["**/__pycache__", "tests/**"]

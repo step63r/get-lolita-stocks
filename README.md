@@ -88,16 +88,16 @@ cdk deploy -c alertEmail=<アラート通知先メールアドレス>
 
 - 送信を止めて試運転したい場合は `-c dryRun=true` を付ける（判定はするが LINE には送らない）
 - デプロイ後に SNS から届く確認メールの「Confirm subscription」を押す
-- `cdk.out` へのバンドル時に `EPERM: operation not permitted, rename ...-building` が出る場合は、エディタのファイル監視やウイルス対策のリアルタイムスキャンが生成中のファイルをつかんでいる可能性がある。`cdk.out` を監視・スキャン対象から外すか、`-o` でワークスペース外に出力すると回避できる
+- CDK の出力先は `cdk.out` ではなく `build/cdk.out` にしている（`cdk.json` の `output`）。VS Code の拡張機能が起動する `cdk lsp` が `cdk.out` 配下のディレクトリを開いたままにするため、バンドル後のリネームが `EPERM: operation not permitted, rename ...-building` で失敗するのを避けるため
 
 ### 動作確認
 
 ```powershell
 $fn = aws cloudformation describe-stacks --region ap-northeast-1 --stack-name StockWatcher --query "Stacks[0].Outputs[?OutputKey=='FunctionName'].OutputValue" --output text
 # LINE へのテスト送信（月間カウンタを1消費する）
-aws lambda invoke --region ap-northeast-1 --function-name $fn --cli-binary-format raw-in-base64-out --payload '{\"test_notification\": true}' out.json; Get-Content out.json
+aws lambda invoke --region ap-northeast-1 --function-name $fn --cli-binary-format raw-in-base64-out --payload '{"test_notification": true}' out.json; Get-Content out.json
 # ジッタなしで1回ポーリング
-aws lambda invoke --region ap-northeast-1 --function-name $fn --cli-binary-format raw-in-base64-out --payload '{\"skip_jitter\": true}' out.json; Get-Content out.json
+aws lambda invoke --region ap-northeast-1 --function-name $fn --cli-binary-format raw-in-base64-out --payload '{"skip_jitter": true}' out.json; Get-Content out.json
 ```
 
 ## 監視対象の追加
