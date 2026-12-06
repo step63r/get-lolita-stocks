@@ -26,3 +26,16 @@ soldout_hashes = [
 ]
 # 在庫あり等の画像を確認できたらハッシュを追加する（未登録の画像は UNKNOWN として通知される）
 available_hashes = []
+
+[[targets]]
+id = "innocent-world-accessory"
+url = "https://innocent-w.jp/c/ac"
+extractor = "css_selector"
+# FutureShop 製。在庫切れの商品にだけ「在庫切れ」の表示要素（outOfStock）が出るため、
+# その有無で判定する（在庫ありの実HTMLは未確認。在庫切れ以外は AVAILABLE として通知される）
+[targets.options]
+item_selector = "article.fs-c-productListItem"
+key_attr = "data-product-id"
+name_selector = ".fs-c-productName__name"
+link_selector = ".fs-c-productListItem__productName a"
+soldout_selector = ".fs-c-productListItem__outOfStock"
