@@ -91,7 +91,7 @@ class StockWatcherStack(Stack):
 
         log_group = logs.LogGroup(
             self, "PollerLogs",
-            retention=logs.RetentionDays.ONE_MONTH,
+            retention=logs.RetentionDays.TWO_WEEKS,
             removal_policy=RemovalPolicy.DESTROY,
         )
 

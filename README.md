@@ -9,7 +9,7 @@ EventBridge Scheduler rate(5 min)
   → Lambda (Python 3.13, VPC外)  … 0〜60秒待機 → ページ/在庫画像を取得 → 判定
       → DynamoDB（品目ごとの状態・月間送信数）
       → LINE broadcast（トークンは SSM Parameter Store SecureString）
-  → CloudWatch Logs(30日) / EMF メトリクス → Alarm → SNS(メール)
+  → CloudWatch Logs(14日) / EMF メトリクス → Alarm → SNS(メール)
 ```
 
 | パス | 内容 |
